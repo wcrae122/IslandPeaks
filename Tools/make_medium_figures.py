@@ -69,34 +69,38 @@ def compose(out_name: str, files: list[str], *, height: int, radius: int, bg: tu
 
 def copy_landing_assets() -> None:
     LANDING.mkdir(parents=True, exist_ok=True)
+    # 網頁用縮圖：保留清晰度，但把 2–4 MB 的模擬器 PNG 壓成 150–300 KB 的 JPEG。
     copies = {
-        "01-explore.png": "phone-explore.png",
-        "03-peaks.png": "phone-peaks.png",
-        "05-detail-yushan.png": "phone-detail.png",
-        "08-gallery.png": "phone-gallery.png",
-        "11-basecamp-film.png": "phone-film.png",
-        "16-journal-all.png": "phone-journal.png",
-        "ipad-01-explore.png": "ipad-explore.png",
-        "ipad-03-detail.png": "ipad-detail.png",
-        "ipad-04-gallery.png": "ipad-gallery.png",
+        "01-explore.png": ("phone-explore.jpg", 720),
+        "03-peaks.png": ("phone-peaks.jpg", 720),
+        "05-detail-yushan.png": ("phone-detail.jpg", 720),
+        "08-gallery.png": ("phone-gallery.jpg", 720),
+        "11-basecamp-film.png": ("phone-film.jpg", 720),
+        "16-journal-all.png": ("phone-journal.jpg", 720),
     }
-    for src, dst in copies.items():
+    for src, (dst, width) in copies.items():
         source = SHOTS / src
         if not source.exists():
             raise SystemExit(f"missing screenshot for landing page: {src}")
-        shutil.copy2(source, LANDING / dst)
+        im = Image.open(source).convert("RGB")
+        height = round(im.height * width / im.width)
+        im = im.resize((width, height), Image.LANCZOS)
+        im.save(LANDING / dst, "JPEG", quality=86, optimize=True, progressive=True)
     hero = ASSETS / "yushan-1.imageset/yushan-1.jpg"
     shutil.copy2(hero, LANDING / "hero.jpg")
     icon = Image.open(ASSETS / "AppIcon.appiconset/AppIcon.png").convert("RGB").resize((128, 128), Image.LANCZOS)
     icon.save(LANDING / "favicon.png", "PNG", optimize=True)
-    print(f"  ✓ copied {len(copies)} screenshots + hero.jpg + favicon.png into landing/assets/")
+    for old in LANDING.glob("*.png"):
+        if old.name != "favicon.png":
+            old.unlink()
+    print(f"  ✓ optimised {len(copies)} screenshots + hero.jpg + favicon.png into landing/assets/")
 
 
 def main() -> None:
     MEDIUM.mkdir(parents=True, exist_ok=True)
     compose("fig1.jpg", ["01-explore.png", "03-peaks.png", "05-detail-yushan.png"], height=PHONE_HEIGHT, radius=38, bg=BG_LIGHT)
     compose("fig2.jpg", ["02-explore-featured.png", "17-community.png", "08-gallery.png"], height=PHONE_HEIGHT, radius=38, bg=BG_LIGHT)
-    compose("fig3.jpg", ["ipad-01-explore.png", "ipad-03-detail.png", "ipad-04-gallery.png"], height=880, radius=28, bg=BG_LIGHT, gap=26, padding=42, quality=86)
+    compose("fig3.jpg", ["03-peaks.png", "04-peaks-search.png", "15-journal.png"], height=PHONE_HEIGHT, radius=38, bg=BG_LIGHT)
     compose("fig4.jpg", ["06-detail-film-look.png", "07-detail-route.png", "16-journal-all.png"], height=PHONE_HEIGHT, radius=38, bg=BG_LIGHT)
     compose("fig5.jpg", ["11-basecamp-film.png", "12-basecamp-packing.png", "14-webview.png"], height=PHONE_HEIGHT, radius=38, bg=BG_LIGHT)
     compose("fig6.jpg", ["18-dark-explore.png", "19-dark-detail.png", "20-dark-film.png", "21-dark-journal.png"], height=980, radius=38, bg=BG_DARK, gap=24, padding=44, quality=86)

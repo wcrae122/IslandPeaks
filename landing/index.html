@@ -28,7 +28,6 @@
     <nav class="nav-links" id="navLinks" aria-label="主要導覽">
       <a href="#features">特色</a>
       <a href="#showcase">畫面</a>
-      <a href="#ipad">iPad</a>
       <a href="#tech">技術</a>
       <a href="#credits">素材</a>
       <a class="nav-cta" href="https://github.com/wcrae122/IslandPeaks" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
@@ -62,7 +61,7 @@
 
         <div class="hero-device" aria-label="島峰誌 iPhone 首頁截圖">
           <div class="phone phone-hero">
-            <img src="assets/phone-explore.png" width="1206" height="2622" alt="島峰誌 iPhone 首頁：玉山雲海主視覺與完登進度">
+            <img src="assets/phone-explore.jpg" width="1206" height="2622" alt="島峰誌 iPhone 首頁：玉山雲海主視覺與完登進度">
           </div>
           <div class="floating-chip chip-a"><span>3,952 m</span><small>玉山主峰</small></div>
           <div class="floating-chip chip-b"><span>30%</span><small>完登進度</small></div>
@@ -108,8 +107,8 @@
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
           </div>
           <h3>格子照片牆</h3>
-          <p>10 座山岳排成 <code>LazyVGrid</code> 照片牆，往下滑時山脈篩選列以 pinned header 固定在上方，隨時換一群山看。</p>
-          <span class="feature-tag">LazyVGrid · LazyVStack</span>
+          <p>10 座山岳排成 <code>LazyVGrid</code> 照片牆，iPhone 兩欄、iPad 自動多欄；點一下山脈篩選，就能換一群山看。</p>
+          <span class="feature-tag">LazyVGrid · Adaptive Columns</span>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -147,53 +146,30 @@
       </div>
 
       <div class="shots" role="list">
-        <button class="shot-card reveal" type="button" role="listitem" data-full="assets/phone-explore.png" data-caption="探索｜玉山雲海主視覺、完登進度與編輯精選">
-          <span class="phone"><img src="assets/phone-explore.png" width="1206" height="2622" alt="島峰誌探索首頁" loading="lazy"></span>
+        <button class="shot-card reveal" type="button" role="listitem" data-full="assets/phone-explore.jpg" data-caption="探索｜玉山雲海主視覺、完登進度與編輯精選">
+          <span class="phone"><img src="assets/phone-explore.jpg" width="1206" height="2622" alt="島峰誌探索首頁" loading="lazy"></span>
           <span class="shot-meta"><b>01</b><span><strong>探索</strong><small>主視覺・進度環・編輯精選</small></span></span>
         </button>
-        <button class="shot-card reveal" type="button" role="listitem" data-full="assets/phone-peaks.png" data-caption="山岳｜List 圖鑑、山脈 pinned header 與搜尋">
-          <span class="phone"><img src="assets/phone-peaks.png" width="1206" height="2622" alt="島峰誌山岳圖鑑列表" loading="lazy"></span>
+        <button class="shot-card reveal" type="button" role="listitem" data-full="assets/phone-peaks.jpg" data-caption="山岳｜List 圖鑑、山脈 pinned header 與搜尋">
+          <span class="phone"><img src="assets/phone-peaks.jpg" width="1206" height="2622" alt="島峰誌山岳圖鑑列表" loading="lazy"></span>
           <span class="shot-meta"><b>02</b><span><strong>山岳</strong><small>List・Pinned Header・Searchable</small></span></span>
         </button>
-        <button class="shot-card reveal" type="button" role="listitem" data-full="assets/phone-detail.png" data-caption="玉山主峰｜相簿分頁、原色／底片／霧林三種色調與完登按鈕">
-          <span class="phone"><img src="assets/phone-detail.png" width="1206" height="2622" alt="玉山主峰詳細頁" loading="lazy"></span>
+        <button class="shot-card reveal" type="button" role="listitem" data-full="assets/phone-detail.jpg" data-caption="玉山主峰｜相簿分頁、原色／底片／霧林三種色調與完登按鈕">
+          <span class="phone"><img src="assets/phone-detail.jpg" width="1206" height="2622" alt="玉山主峰詳細頁" loading="lazy"></span>
           <span class="shot-meta"><b>03</b><span><strong>詳細頁</strong><small>相簿分頁・色調・完登</small></span></span>
         </button>
-        <button class="shot-card reveal" type="button" role="listitem" data-full="assets/phone-gallery.png" data-caption="寫真｜LazyVGrid 格子照片牆與山脈篩選">
-          <span class="phone"><img src="assets/phone-gallery.png" width="1206" height="2622" alt="島峰誌山岳寫真照片牆" loading="lazy"></span>
+        <button class="shot-card reveal" type="button" role="listitem" data-full="assets/phone-gallery.jpg" data-caption="寫真｜LazyVGrid 格子照片牆與山脈篩選">
+          <span class="phone"><img src="assets/phone-gallery.jpg" width="1206" height="2622" alt="島峰誌山岳寫真照片牆" loading="lazy"></span>
           <span class="shot-meta"><b>04</b><span><strong>寫真</strong><small>LazyVGrid・格子照片牆</small></span></span>
         </button>
-        <button class="shot-card reveal" type="button" role="listitem" data-full="assets/phone-film.png" data-caption="行前基地｜山岳影院 VideoPlayer 與打包清單">
-          <span class="phone"><img src="assets/phone-film.png" width="1206" height="2622" alt="島峰誌行前基地與山岳影院" loading="lazy"></span>
+        <button class="shot-card reveal" type="button" role="listitem" data-full="assets/phone-film.jpg" data-caption="行前基地｜山岳影院 VideoPlayer 與打包清單">
+          <span class="phone"><img src="assets/phone-film.jpg" width="1206" height="2622" alt="島峰誌行前基地與山岳影院" loading="lazy"></span>
           <span class="shot-meta"><b>05</b><span><strong>行前</strong><small>VideoPlayer・打包清單</small></span></span>
         </button>
-        <button class="shot-card reveal" type="button" role="listitem" data-full="assets/phone-journal.png" data-caption="完登手札｜10 座全數完登的成就動畫與徽章牆">
-          <span class="phone"><img src="assets/phone-journal.png" width="1206" height="2622" alt="島峰誌完登手札十座完登畫面" loading="lazy"></span>
+        <button class="shot-card reveal" type="button" role="listitem" data-full="assets/phone-journal.jpg" data-caption="完登手札｜10 座全數完登的成就動畫與徽章牆">
+          <span class="phone"><img src="assets/phone-journal.jpg" width="1206" height="2622" alt="島峰誌完登手札十座完登畫面" loading="lazy"></span>
           <span class="shot-meta"><b>06</b><span><strong>完登</strong><small>進度環・徽章牆・成就</small></span></span>
         </button>
-      </div>
-    </section>
-
-    <!-- IPAD -->
-    <section class="section ipad" id="ipad">
-      <div class="ipad-copy reveal">
-        <p class="kicker">iPadOS 18</p>
-        <h2>tab bar 搬到上方，<br>側邊欄留給更多可能。</h2>
-        <p>同一份 <code>TabView</code> + <code>Tab</code> 程式碼，在 iPhone 是下方分頁，在 iPad 自動變成上方細長的 tab bar，左上角再給你一顆側邊欄按鈕。</p>
-        <ul class="check-list">
-          <li><span aria-hidden="true">✓</span>五個分頁：探索、山岳、寫真、行前、完登</li>
-          <li><span aria-hidden="true">✓</span>用 <code>.tabViewStyle(.sidebarAdaptable)</code> 一行切換</li>
-          <li><span aria-hidden="true">✓</span>照片牆在 iPad 自動長成多欄雜誌感</li>
-          <li><span aria-hidden="true">✓</span>詳細頁與行前基地置中排版，不會被拉得太寬</li>
-        </ul>
-      </div>
-      <div class="ipad-devices reveal">
-        <div class="tablet tablet-back">
-          <img src="assets/ipad-gallery.png" width="2064" height="2752" alt="iPad 版山岳寫真照片牆" loading="lazy">
-        </div>
-        <div class="tablet tablet-front">
-          <img src="assets/ipad-explore.png" width="2064" height="2752" alt="iPad 版探索首頁與上方 tab bar" loading="lazy">
-        </div>
       </div>
     </section>
 
@@ -204,7 +180,7 @@
         <h2>把課堂的每個語法，<br>放在非它不可的位置。</h2>
       </div>
       <div class="tech-grid">
-        <article class="tech-card reveal"><span>01</span><h3>NavigationStack × NavigationLink</h3><p>五個 tab 各自擁有導覽堆疊；<code>NavigationLink(value:)</code> 把 <code>Mountain</code> 傳到下一頁，由 <code>navigationDestination(for:)</code> 開啟詳細頁。</p></article>
+        <article class="tech-card reveal"><span>01</span><h3>NavigationStack × NavigationLink</h3><p>五個 tab 各自擁有導覽堆疊；<code>NavigationLink(value:)</code> 把 <code>Mountain</code> 傳到下一頁，由 <code>navigationDestination(for:)</code> 開啟詳細頁。同一份 <code>TabView</code> 加上 <code>.sidebarAdaptable</code>，在 iPad 就變成上方 tab bar 與可展開的側邊欄。</p></article>
         <article class="tech-card reveal"><span>02</span><h3>Struct × Identifiable × Array</h3><p><code>Mountain</code>、<code>MountainPhoto</code>、<code>RouteStop</code>、<code>GuideTopic</code>、<code>PackingItem</code> 都是自訂 struct，放進 <code>MountainCatalog.all</code> 陣列。</p></article>
         <article class="tech-card reveal"><span>03</span><h3>Paging 的兩種寫法</h3><p>詳細頁與行前功課用 <code>TabView</code> + <code>.tabViewStyle(.page)</code>；首頁編輯精選用 <code>ScrollView</code> + <code>.scrollTargetBehavior(.paging)</code>。</p></article>
         <article class="tech-card reveal"><span>04</span><h3>Animation × Transition</h3><p>Ken Burns 縮放、彈簧進場、<code>scrollTransition</code>、數字 <code>contentTransition(.numericText())</code>，加上 <code>SummitBurst</code> 粒子爆發與成就橫幅的 <code>transition</code>。</p></article>

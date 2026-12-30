@@ -14,7 +14,7 @@
 
 ## 畫面截圖
 
-以下皆為模擬器實際截圖：**iPhone 18 Pro（iOS 27.3）** 與 **iPad Pro 13-inch (M5)（iOS 27.3）**，放在 `docs/screenshots/`。
+以下皆為 **iPhone 18 Pro（iOS 27.3）** 模擬器的實際截圖，共 21 張，放在 `docs/screenshots/`。
 
 ### iPhone（tab bar 在下方）
 
@@ -26,9 +26,9 @@
 |---|---|---|
 | <img src="docs/screenshots/04-peaks-search.png" width="230"> | <img src="docs/screenshots/05-detail-yushan.png" width="230"> | <img src="docs/screenshots/06-detail-film-look.png" width="230"> |
 
-| 路線節點 | 山岳寫真：格子照片牆 | LazyVStack 固定篩選列 |
+| 路線節點 | 山岳寫真：格子照片牆 | 山岳寫真：中央山脈篩選 |
 |---|---|---|
-| <img src="docs/screenshots/07-detail-route.png" width="230"> | <img src="docs/screenshots/08-gallery.png" width="230"> | <img src="docs/screenshots/09-gallery-pinned.png" width="230"> |
+| <img src="docs/screenshots/07-detail-route.png" width="230"> | <img src="docs/screenshots/08-gallery.png" width="230"> | <img src="docs/screenshots/09-gallery-central.png" width="230"> |
 
 | 行前基地 | 山岳影院：VideoPlayer | 打包清單 |
 |---|---|---|
@@ -46,17 +46,7 @@
 |---|---|---|
 | <img src="docs/screenshots/19-dark-detail.png" width="230"> | <img src="docs/screenshots/20-dark-film.png" width="230"> | <img src="docs/screenshots/21-dark-journal.png" width="230"> |
 
-### iPad（tab bar 在上方，可切換側邊欄）
-
-iPad 版使用 `TabView` + `Tab` 與 `.tabViewStyle(.sidebarAdaptable)`：tab bar 依 iPadOS 18 的設計移到上方，左上角有側邊欄按鈕，按一下就能展開完整側邊欄選單。
-
-| 探索首頁 | 山岳圖鑑 | 玉山主峰詳細頁 |
-|---|---|---|
-| <img src="docs/screenshots/ipad-01-explore.png" width="300"> | <img src="docs/screenshots/ipad-02-peaks.png" width="300"> | <img src="docs/screenshots/ipad-03-detail.png" width="300"> |
-
-| 山岳寫真：多欄照片牆 | 行前基地 | 完登手札（5 座） |
-|---|---|---|
-| <img src="docs/screenshots/ipad-04-gallery.png" width="300"> | <img src="docs/screenshots/ipad-05-basecamp.png" width="300"> | <img src="docs/screenshots/ipad-06-journal.png" width="300"> |
+> iPad 版同樣支援上方 tab bar 與側邊欄（`TabView` + `Tab` + `.tabViewStyle(.sidebarAdaptable)`）；依需求不附 iPad 截圖。
 
 ## 題目要求對照
 
@@ -64,11 +54,11 @@ iPad 版使用 `TabView` + `Tab` 與 `.tabViewStyle(.sidebarAdaptable)`：tab ba
 
 | 題目要求 | 島峰誌的實作 |
 |---|---|
-| 開發多頁面 App，新增檔案定義頁面 | 5 個 tab 根頁面、山岳詳細頁、維基百科 WebView 頁、可重用的 8 個元件檔；全部放在 `IslandPeaks/` 下的 `Models`／`Logic`／`State`／`Services`／`Support`／`Views`。 |
+| 開發多頁面 App，新增檔案定義頁面 | 5 個 tab 根頁面、山岳詳細頁、維基百科 WebView 頁，以及可重用的元件檔；全部放在 `IslandPeaks/` 下的 `Models`／`Logic`／`State`／`Services`／`Support`／`Views`。 |
 | `NavigationStack` + `NavigationLink` 切換頁面、傳資料到下一頁，navigation bar 顯示標題 | 每個 tab 都有自己的 `NavigationStack`。列表、照片牆、精選卡、徽章與下一座推薦都用 `NavigationLink(value: mountain)` 傳入 `Mountain`，由 `.navigationDestination(for: Mountain.self)` 開啟 `MountainDetailView`；所有頁面以 `.navigationTitle(...)` 顯示標題。 |
 | 資料存在 array，成員是遵從 `Identifiable` 的自訂 struct | `MountainCatalog.all` 是 `[Mountain]`；`Mountain: Identifiable, Hashable`。另外 `MountainPhoto`、`MountainHighlight`、`RouteStop`、`GuideTopic`、`GuideStep`、`PackingItem`、`WebResource`、`CommunityPost` 也都是 `Identifiable` 的 struct。 |
 | `List` 搭配 `Identifiable` 資料 | `PeaksView` 用 `List` 顯示 10 座山，依 5 條山脈分 Section；每一列是 `ForEach(items)` 的 `MountainRow`，列本身也是 `NavigationLink`。 |
-| `TabView` + `Tab`，iPhone tab bar 在下方、iPad 在上方且能顯示側邊欄 | `RootTabView` 使用 iOS 18 的 `TabView` + `Tab("探索", systemImage:..., value:...)` 與 `.tabViewStyle(.sidebarAdaptable)`。iPhone 顯示下方 tab bar；iPad 顯示上方 tab bar 與側邊欄切換按鈕（見 iPad 截圖）。 |
+| `TabView` + `Tab`，iPhone tab bar 在下方、iPad 在上方且能顯示側邊欄 | `RootTabView` 使用 iOS 18 的 `TabView` + `Tab("探索", systemImage:..., value:...)` 與 `.tabViewStyle(.sidebarAdaptable)`。iPhone 顯示下方 tab bar；iPad 顯示上方 tab bar 與側邊欄切換按鈕。 |
 | 水平滑動分頁：`TabView` + `page` | 山岳詳細頁的相簿使用 `TabView` + `.tabViewStyle(.page(indexDisplayMode: .never))`，搭配自訂分頁圓點；行前基地的「行前三大功課」也是同一種寫法。 |
 | 水平滑動分頁：`ScrollView` + `scrollTargetBehavior(.paging)` | 探索首頁的「編輯精選」使用 `ScrollView(.horizontal)` + `LazyHStack` + `.scrollTargetLayout()` + `.scrollTargetBehavior(.paging)` + `.containerRelativeFrame(.horizontal)`，並加上 `.scrollTransition`。 |
 | 使用 SwiftUI animation | 首頁主視覺 9 秒 Ken Burns 縮放、卡片進場彈簧動畫、`scrollTransition` 縮放淡出、進度環 `trim` 動畫、數字 `.contentTransition(.numericText())`、`withAnimation` 切換篩選與收藏。 |
@@ -87,8 +77,8 @@ iPad 版使用 `TabView` + `Tab` 與 `.tabViewStyle(.sidebarAdaptable)`：tab ba
 
 | 加分項 | 實作 |
 |---|---|
-| 精美的 landing page | `landing/index.html` + `styles.css` + `script.js`：深色山岳風格的產品首頁，含 hero、特色卡、iPhone／iPad 截圖展示、技術清單、素材來源與滾動進場動畫。 |
-| `LazyHStack`／`LazyVStack` 搭配 pinned header | `GalleryView` 使用 `LazyVStack(pinnedViews: [.sectionHeaders])`，把山脈篩選列與照片數量做成 pinned header，往下滑照片牆時固定在上方（截圖 09）。`PeaksView` 的 `List` Section header 同樣是固定標題。 |
+| 精美的 landing page | `landing/index.html` + `styles.css` + `script.js`：深色山岳風格的產品首頁，含 hero、特色卡、iPhone 截圖展示、技術清單、素材來源與滾動進場動畫。 |
+| 固定 section header（pinned header） | `PeaksView` 的 `List` Section header 在滑動時固定於列表頂端，讓 5 條山脈的分組標題一直可見；`LazyHStack` 用在首頁「編輯精選」的水平分頁。原本想用 `LazyVStack(pinnedViews:)` 包住 `LazyVGrid`，但實測在 iOS 27 會讓照片牆在捲動後空白，因此改用穩定的 `List` pinned header 呈現同樣效果。 |
 | 生動有趣的圖片效果 modifier | `PhotoLookModifier` 以 `saturation`、`contrast`、`brightness`、`colorMultiply`、`hueRotation`、`blur`、`blendMode` 做出「原色／底片／霧林」三種色調，在詳細頁相簿下方用 segmented `Picker` 即時切換（截圖 06）。 |
 | 簡化大量 modifier 的 `ViewModifier` | `CardBackground` 統一卡片圓角、背景、邊線與陰影，透過 `.cardStyle(...)` 使用；`PhotoLookModifier` 也是自訂 `ViewModifier`。 |
 | 顯示網路圖片：`AsyncImage` | 首頁「山友鏡頭」以 `AsyncImage` 載入 GitHub Raw 上的 `docs/remote/*.jpg`（成功、失敗、載入中三種 phase 都有處理；失敗時退回 App 內同名照片）。 |
@@ -99,7 +89,7 @@ iPad 版使用 `TabView` + `Tab` 與 `.tabViewStyle(.sidebarAdaptable)`：tab ba
 
 1. **探索**：玉山雲海主視覺（Ken Burns 縮放）、完登進度環、`scrollTargetBehavior(.paging)` 的編輯精選、`AsyncImage` 山友鏡頭。
 2. **山岳**：`List` 圖鑑、5 條山脈 pinned section header、`searchable` 搜尋、山脈篩選、空狀態。
-3. **寫真**：`LazyVGrid` 照片牆、`LazyVStack` pinned 篩選列、`scrollTransition`、導向詳細頁。
+3. **寫真**：`LazyVGrid` 照片牆、山脈篩選列、`scrollTransition`、導向詳細頁。
 4. **行前**：「行前三大功課」水平分頁、`VideoPlayer` 山岳影院、可互動打包清單、官方網站 WebView。
 5. **完登**：進度環、等級（見習山友 → 山林旅人 → 稜線行者 → 島峰收藏家 → 完登傳說）、下一座推薦、徽章牆、十座完登成就動畫。
 
@@ -173,10 +163,9 @@ python3 Tools/prepare_assets.py
 
 ```bash
 Tools/screenshots.sh "iPhone 18 Pro"
-Tools/screenshots.sh "iPad Pro 13-inch (M5)" ipad-
 ```
 
-腳本會建置 App、清除舊資料、安裝到模擬器、用展示模式參數啟動 App，並以啟動畫面的深綠色像素判斷「第一幀是否已渲染」，避免拍到啟動畫面或轉場。iPad 的機型名稱請換成你機器上 `xcrun simctl list devices available` 看到的可用名稱。
+腳本會建置 App、清除舊資料、安裝到模擬器、用展示模式參數啟動 App，並以啟動畫面的深綠色像素判斷「第一幀是否已渲染」，避免拍到啟動畫面或轉場；機型名稱可換成你機器上 `xcrun simctl list devices available` 看到的可用 iPhone 名稱。
 
 ## 測試
 
@@ -203,9 +192,9 @@ IslandPeaks/
 │  ├─ gen_xcodeproj.py               產生 project.pbxproj / scheme / workspace
 │  ├─ prepare_assets.py              下載免費照片、合成圖示與影片、複製 CC0 音效
 │  ├─ photo_meta.json                31 張照片的作者、授權與原始網址
-│  └─ screenshots.sh                 建置 + 展示模式拍 iPhone／iPad 截圖
+│  └─ screenshots.sh                 建置 + 展示模式拍 21 張 iPhone 截圖
 ├─ docs/
-│  ├─ screenshots/                   21 張 iPhone + 6 張 iPad 截圖
+│  ├─ screenshots/                   21 張 iPhone 截圖
 │  ├─ remote/                        AsyncImage 用的 3 張 GitHub Raw 圖片
 │  ├─ medium/                        Medium 草稿用的 6 張拼接圖
 │  └─ medium-draft.md                Medium 文章草稿（可直接貼上 Medium）
@@ -230,7 +219,7 @@ IslandPeaks/
 │  │  ├─ ExploreView.swift           首頁：主視覺、進度、編輯精選、山友鏡頭
 │  │  ├─ PeaksView.swift             List 圖鑑、pinned headers、搜尋
 │  │  ├─ MountainDetailView.swift    相簿分頁、色調 Picker、完登、故事、亮點、路線、行前情報、維基連結、credits
-│  │  ├─ GalleryView.swift           LazyVGrid 照片牆 + LazyVStack pinned header
+│  │  ├─ GalleryView.swift           LazyVGrid 照片牆、山脈篩選、scrollTransition
 │  │  ├─ BasecampView.swift          行前功課分頁、VideoPlayer、打包清單、延伸站點
 │  │  ├─ JournalView.swift           完登進度、等級、下一座推薦、徽章牆、成就動畫
 │  │  ├─ WebGuideView.swift          iOS 26 WebView + iOS 18 WKWebView fallback
@@ -252,7 +241,7 @@ IslandPeaks/
 | `-demoMountain yushan` | 在「山岳」tab 直接推入該山詳細頁（需搭配 `-demoTab peaks`） |
 | `-demoPhoto 1` | 詳細頁相簿初始頁碼（0 起算） |
 | `-demoLook natural\|film\|mist` | 詳細頁照片色調 |
-| `-demoScroll featured\|community\|route\|story\|film\|packing\|web\|gallery` | 進場後捲動到指定區塊 |
+| `-demoScroll featured\|community\|route\|story\|film\|packing\|web` | 進場後捲動到指定區塊 |
 | `-demoSearch 雪山` | 山岳圖鑑初始搜尋字串 |
 | `-demoRange central` | 照片牆／山岳圖鑑初始山脈篩選 |
 | `-demoTopic 2` | 行前三大功課初始頁 |

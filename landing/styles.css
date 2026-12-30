@@ -519,46 +519,6 @@ code {
 .shot-meta small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted-2); white-space: nowrap; }
 
 /* --------------------------------------------------------------------------
-   iPad
-   -------------------------------------------------------------------------- */
-.ipad {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(28px, 5vw, 72px);
-  align-items: center;
-}
-.ipad-copy .section-head, .ipad-copy h2 { margin-bottom: 0; }
-.ipad-copy > p:not(.kicker) { margin: 22px 0 0; font-size: 15.5px; line-height: 1.95; max-width: 520px; }
-.check-list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; max-width: 520px; }
-.check-list li { display: flex; align-items: flex-start; gap: 11px; color: #d8e2db; font-size: 14.5px; line-height: 1.7; }
-.check-list li span {
-  flex: 0 0 auto;
-  width: 21px;
-  height: 21px;
-  margin-top: 2px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: rgba(114, 214, 183, 0.14);
-  border: 1px solid rgba(114, 214, 183, 0.34);
-  color: var(--moss);
-  font-size: 11px;
-  font-weight: 800;
-}
-.ipad-devices { display: flex; align-items: center; justify-content: center; padding: 24px 0 14px; }
-.tablet {
-  display: block;
-  padding: 9px;
-  border-radius: 30px;
-  background: linear-gradient(150deg, #384a42, #0a1310 44%, #202e28);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 36px 80px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-}
-.tablet img { display: block; width: 100%; height: auto; border-radius: 21px; }
-.tablet-front { width: 70%; z-index: 2; transform: rotate(-2.4deg); }
-.tablet-back { width: 55%; position: relative; z-index: 1; margin-left: -12%; margin-top: 22%; transform: rotate(4deg); opacity: 0.9; }
-
-/* --------------------------------------------------------------------------
    Tech grid
    -------------------------------------------------------------------------- */
 .tech-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 60px); }
@@ -724,8 +684,6 @@ code {
   .hero-scroll { display: none; }
   .phone-hero { width: min(268px, 66vw); }
 
-  .ipad { grid-template-columns: minmax(0, 1fr); }
-  .ipad-devices { max-width: 700px; margin: 0 auto; width: 100%; }
   .credits-card { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -760,9 +718,6 @@ code {
   .shot-card { flex: 0 0 66vw; max-width: 270px; scroll-snap-align: center; }
   .tech-grid { grid-template-columns: minmax(0, 1fr); }
   .tech-card { padding: 24px 0 26px; }
-  .ipad-devices { padding-top: 10px; }
-  .tablet-front { width: 72%; }
-  .tablet-back { width: 54%; margin-left: -14%; margin-top: 26%; }
   .credits-card { border-radius: 26px; }
   .site-footer { padding: 28px 20px 46px; }
   .footer-links { gap: 14px 20px; }

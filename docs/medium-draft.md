@@ -35,9 +35,9 @@ Landing page：<https://wcrae122.github.io/IslandPeaks/>
 
 「山岳」分頁用 `List` 呈現 10 座山，依 5 條山脈分成 Section：中央山脈、雪山山脈、玉山山脈、阿里山山脈、海岸山脈。Section header 會固定在列表頂端，往下滑時仍看得見目前所在的山脈；`.searchable` 搜尋同時比對山名、英文名、山脈、地點、稱號與標語。每一列用 `NavigationLink(value: mountain)` 把 `Mountain` 傳到下一頁，由 `.navigationDestination(for: Mountain.self)` 開啟詳細頁。
 
-![iPad 版：上方 tab bar、玉山詳細頁與多欄照片牆。](medium/fig3.jpg)
+![山岳圖鑑的 List、雪山搜尋結果與完登手札。](medium/fig3.jpg)
 
-*iPad 版使用 `.tabViewStyle(.sidebarAdaptable)`：tab bar 在上方，左上角可展開側邊欄。*
+*左：以 `List` 與山脈 Section 呈現的 10 座山；中：`.searchable` 搜尋「雪山」；右：完登手札。*
 
 ## 把「翻頁」做成真的可以翻
 
@@ -64,7 +64,7 @@ Landing page：<https://wcrae122.github.io/IslandPeaks/>
 
 這些效果被封裝在 `PhotoLookModifier`（一個自訂 `ViewModifier`）裡；卡片共用的圓角、背景、邊線與陰影則收在 `CardBackground`，用 `.cardStyle(...)` 一行套用。這兩個 modifier 讓 View 程式碼乾淨很多，也讓「原色／底片／霧林」的切換有 `.easeInOut` 動畫。
 
-「寫真」分頁則是純粹的照片牆：`LazyVGrid` 的 `GridItem(.adaptive(minimum: 150))` 讓 iPhone 自動排成兩欄、iPad 排成多欄。外層是 `LazyVStack(pinnedViews: [.sectionHeaders])`，所以往下滑照片時，山脈篩選列與照片數量會固定在上方；這是這次加分項裡我自己最喜歡的一個。
+「寫真」分頁則是純粹的照片牆：`LazyVGrid` 的 `GridItem(.adaptive(minimum: 150))` 讓 iPhone 自動排成兩欄、iPad 排成多欄；上方一排山脈篩選 chip，點「中央山脈」就只剩五座中央山脈的山，搭配 `scrollTransition` 讓照片進出畫面時縮放、淡出。山岳圖鑑的 `List` Section header 則會在滑動時固定在頂端，提醒你現在看到哪一條山脈。
 
 ## 行前基地：把「看書」變成「做功課」
 
@@ -116,7 +116,7 @@ App 的圖片全部放在 Asset Catalog，所以沒有網路也能看到所有�
 - `MountainStoreTests`（9）
 - `GuideContentTests`（6）
 
-素材也做成可重現的：`Tools/prepare_assets.py` 會抓 Wikimedia Commons 的中繼資料、下載照片、裁切、寫入 Asset Catalog、合成圖示與影片；`Tools/screenshots.sh` 會建置、安裝、用展示模式參數啟動 App，拍下 21 張 iPhone 與 6 張 iPad 截圖。截圖腳本甚至會用像素判斷啟動畫面是否已經消失，避免拍到那張深綠色的 launch screen。
+素材也做成可重現的：`Tools/prepare_assets.py` 會抓 Wikimedia Commons 的中繼資料、下載照片、裁切、寫入 Asset Catalog、合成圖示與影片；`Tools/screenshots.sh` 會建置、安裝、用展示模式參數啟動 App，拍下 21 張 iPhone 截圖；腳本甚至會用像素判斷啟動畫面是否已經消失，避免拍到那張深綠色的 launch screen。
 
 ## 小結
 

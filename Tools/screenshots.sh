@@ -1,13 +1,11 @@
 #!/bin/bash
 # 建置 App，並用展示模式（DemoLaunch 參數）在模擬器上拍下各狀態的截圖。
-# 用法：Tools/screenshots.sh [simulator-device-name] [檔名前綴]
+# 用法：Tools/screenshots.sh [iPhone simulator name]
 #   Tools/screenshots.sh "iPhone 18 Pro"
-#   Tools/screenshots.sh "iPad Pro 13-inch (M5)" ipad-
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 DEVICE="${1:-iPhone 18 Pro}"
-PREFIX="${2:-}"
 BUNDLE_ID="com.wcrae.IslandPeaks"
 DERIVED="build/DerivedData"
 APP="$DERIVED/Build/Products/Debug-iphonesimulator/IslandPeaks.app"
@@ -87,39 +85,30 @@ shot() {
   echo "captured $OUT/$name"
 }
 
-if [ "$PREFIX" = "ipad-" ]; then
-  shot "ipad-01-explore.png" 2.2
-  shot "ipad-02-peaks.png" 2.2 -demoTab peaks
-  shot "ipad-03-detail.png" 2.2 -demoTab peaks -demoMountain yushan
-  shot "ipad-04-gallery.png" 2.2 -demoTab gallery
-  shot "ipad-05-basecamp.png" 2.2 -demoTab basecamp
-  shot "ipad-06-journal.png" 2.2 -demoTab journal -demoSeedSummits yushan,xueshan,nanhu,beidawu,hehuan
-else
-  shot "${PREFIX}01-explore.png" 2.2
-  shot "${PREFIX}02-explore-featured.png" 2.2 -demoScroll featured
-  shot "${PREFIX}03-peaks.png" 2.2 -demoTab peaks
-  shot "${PREFIX}04-peaks-search.png" 2.2 -demoTab peaks -demoSearch "雪山"
-  shot "${PREFIX}05-detail-yushan.png" 2.2 -demoTab peaks -demoMountain yushan
-  shot "${PREFIX}06-detail-film-look.png" 2.2 -demoTab peaks -demoMountain yushan -demoPhoto 1 -demoLook film
-  shot "${PREFIX}07-detail-route.png" 3.2 -demoTab peaks -demoMountain beidawu -demoScroll route
-  shot "${PREFIX}08-gallery.png" 2.2 -demoTab gallery
-  shot "${PREFIX}09-gallery-pinned.png" 3.2 -demoTab gallery -demoRange central -demoScroll gallery
-  shot "${PREFIX}10-basecamp.png" 2.2 -demoTab basecamp
-  shot "${PREFIX}11-basecamp-film.png" 2.2 -demoTab basecamp -demoScroll film -demoPlayFilm
-  shot "${PREFIX}12-basecamp-packing.png" 2.2 -demoTab basecamp -demoScroll packing
-  shot "${PREFIX}13-basecamp-web.png" 3.2 -demoTab basecamp -demoScroll web
-  shot "${PREFIX}14-webview.png" 7.0 -demoTab basecamp -demoWeb
-  shot "${PREFIX}15-journal.png" 2.2 -demoTab journal -demoSeedSummits yushan,xueshan,nanhu
-  shot "${PREFIX}16-journal-all.png" 2.6 -demoTab journal -demoSeedSummits all
-  shot "${PREFIX}17-community.png" 4.0 -demoScroll community
+shot "01-explore.png" 2.2
+shot "02-explore-featured.png" 2.2 -demoScroll featured
+shot "03-peaks.png" 2.2 -demoTab peaks
+shot "04-peaks-search.png" 2.2 -demoTab peaks -demoSearch "雪山"
+shot "05-detail-yushan.png" 2.2 -demoTab peaks -demoMountain yushan
+shot "06-detail-film-look.png" 2.2 -demoTab peaks -demoMountain yushan -demoPhoto 1 -demoLook film
+shot "07-detail-route.png" 3.2 -demoTab peaks -demoMountain beidawu -demoScroll route
+shot "08-gallery.png" 2.2 -demoTab gallery
+shot "09-gallery-central.png" 2.2 -demoTab gallery -demoRange central
+shot "10-basecamp.png" 2.2 -demoTab basecamp
+shot "11-basecamp-film.png" 2.2 -demoTab basecamp -demoScroll film -demoPlayFilm
+shot "12-basecamp-packing.png" 2.2 -demoTab basecamp -demoScroll packing
+shot "13-basecamp-web.png" 3.2 -demoTab basecamp -demoScroll web
+shot "14-webview.png" 7.0 -demoTab basecamp -demoWeb
+shot "15-journal.png" 2.2 -demoTab journal -demoSeedSummits yushan,xueshan,nanhu
+shot "16-journal-all.png" 2.6 -demoTab journal -demoSeedSummits all
+shot "17-community.png" 4.0 -demoScroll community
 
-  xcrun simctl ui "$DEVICE" appearance dark >/dev/null 2>&1 || true
-  shot "${PREFIX}18-dark-explore.png" 2.2
-  shot "${PREFIX}19-dark-detail.png" 2.2 -demoTab peaks -demoMountain xueshan
-  shot "${PREFIX}20-dark-film.png" 2.2 -demoTab basecamp -demoScroll film -demoPlayFilm
-  shot "${PREFIX}21-dark-journal.png" 2.2 -demoTab journal -demoSeedSummits yushan,xueshan,nanhu,beidawu
-  xcrun simctl ui "$DEVICE" appearance light >/dev/null 2>&1 || true
-fi
+xcrun simctl ui "$DEVICE" appearance dark >/dev/null 2>&1 || true
+shot "18-dark-explore.png" 2.2
+shot "19-dark-detail.png" 2.2 -demoTab peaks -demoMountain xueshan
+shot "20-dark-film.png" 2.2 -demoTab basecamp -demoScroll film -demoPlayFilm
+shot "21-dark-journal.png" 2.2 -demoTab journal -demoSeedSummits yushan,xueshan,nanhu,beidawu
+xcrun simctl ui "$DEVICE" appearance light >/dev/null 2>&1 || true
 
 rm -f "$PROBE"
 echo "done"
