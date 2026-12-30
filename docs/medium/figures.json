@@ -1,0 +1,32 @@
+[
+  {
+    "file": "fig1.jpg",
+    "src": "https://raw.githubusercontent.com/wcrae122/IslandPeaks/main/docs/medium/fig1.jpg",
+    "alt": "島峰誌的三個核心畫面：探索首頁、山岳圖鑑、玉山主峰詳細頁。"
+  },
+  {
+    "file": "fig2.jpg",
+    "src": "https://raw.githubusercontent.com/wcrae122/IslandPeaks/main/docs/medium/fig2.jpg",
+    "alt": "首頁的編輯精選、山友鏡頭與照片牆。"
+  },
+  {
+    "file": "fig3.jpg",
+    "src": "https://raw.githubusercontent.com/wcrae122/IslandPeaks/main/docs/medium/fig3.jpg",
+    "alt": "山岳圖鑑的 List、雪山搜尋結果與完登手札。"
+  },
+  {
+    "file": "fig4.jpg",
+    "src": "https://raw.githubusercontent.com/wcrae122/IslandPeaks/main/docs/medium/fig4.jpg",
+    "alt": "詳細頁的三種照片色調、路線節點，以及十座完登的成就畫面。"
+  },
+  {
+    "file": "fig5.jpg",
+    "src": "https://raw.githubusercontent.com/wcrae122/IslandPeaks/main/docs/medium/fig5.jpg",
+    "alt": "行前基地：山岳影院、打包清單與 App 內 WebView。"
+  },
+  {
+    "file": "fig6.jpg",
+    "src": "https://raw.githubusercontent.com/wcrae122/IslandPeaks/main/docs/medium/fig6.jpg",
+    "alt": "深色模式：首頁、雪山主峰、山岳影院與完登手札。"
+  }
+]

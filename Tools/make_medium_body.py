@@ -10,6 +10,7 @@ Usage: python3 Tools/make_medium_body.py
 from __future__ import annotations
 
 import html
+import json
 import re
 from pathlib import Path
 
@@ -56,11 +57,11 @@ def inline(text: str) -> str:
     return text
 
 
-def convert(md: str) -> tuple[str, int, int]:
+def convert(md: str) -> tuple[str, list[dict[str, str]], int]:
     lines = md.splitlines()
     out: list[str] = []
+    figures: list[dict[str, str]] = []
     i = 0
-    images = 0
     lists = 0
     title_skipped = False
 
@@ -86,8 +87,10 @@ def convert(md: str) -> tuple[str, int, int]:
             filename = Path(path).name
             if not (ROOT / "docs/medium" / filename).exists():
                 raise SystemExit(f"missing medium figure: {filename}")
-            out.append(f'<figure><img src="{RAW_BASE}{filename}" alt="{html.escape(alt, quote=True)}"></figure>')
-            images += 1
+            # 圖片不用整篇貼上處理：先放一個標記段落，之後逐一選取標記、貼上單張 figure，
+            # Medium 才會立刻透過它的圖片 proxy 下載並重新托管到 cdn-images-1.medium.com。
+            out.append(f"<p>[[IMG:{filename}]]</p>")
+            figures.append({"file": filename, "src": f"{RAW_BASE}{filename}", "alt": alt})
             continue
 
         # headings
@@ -126,14 +129,15 @@ def convert(md: str) -> tuple[str, int, int]:
         # plain paragraph (one markdown line = one Medium paragraph in this draft)
         out.append(f"<p>{inline(line)}</p>")
 
-    return "\n".join(out) + "\n", images, lists
+    return "\n".join(out) + "\n", figures, lists
 
 
 def main() -> None:
     md = DRAFT.read_text(encoding="utf-8")
-    body, images, lists = convert(md)
+    body, figures, lists = convert(md)
     OUT.write_text(body, encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)}: {len(body)} chars, {images} figures, {lists} lists")
+    (OUT.parent / "figures.json").write_text(json.dumps(figures, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"wrote {OUT.relative_to(ROOT)}: {len(body)} chars, {len(figures)} image markers, {lists} lists")
 
 
 if __name__ == "__main__":
