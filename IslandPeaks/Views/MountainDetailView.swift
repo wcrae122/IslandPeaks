@@ -10,12 +10,14 @@ struct MountainDetailView: View {
     @State private var look: PhotoLook
     @State private var showBurst = false
     @State private var summitBurst = 0
+    @State private var showBookReader: Bool
 
     init(mountain: Mountain) {
         self.mountain = mountain
         let lastIndex = max(mountain.gallery.count - 1, 0)
         _photoIndex = State(initialValue: min(max(DemoLaunch.photoIndex ?? 0, 0), lastIndex))
         _look = State(initialValue: DemoLaunch.photoLook)
+        _showBookReader = State(initialValue: DemoLaunch.has("-demoBook"))
     }
 
     private var isSummited: Bool {
@@ -70,6 +72,9 @@ struct MountainDetailView: View {
                 .accessibilityLabel("分享 \(mountain.name)")
             }
         }
+        .fullScreenCover(isPresented: $showBookReader) {
+            BookReaderView(mountain: mountain, initialPage: photoIndex, look: look)
+        }
     }
 
     // MARK: - Gallery
@@ -123,6 +128,23 @@ struct MountainDetailView: View {
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
             .frame(height: photoHeight)
+            .overlay(alignment: .topLeading) {
+                Button {
+                    SoundPlayer.shared.play(.tap)
+                    showBookReader = true
+                } label: {
+                    Label("翻書模式", systemImage: "book.pages.fill")
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 11)
+                        .padding(.vertical, 7)
+                        .background(.black.opacity(0.4), in: Capsule())
+                        .overlay(Capsule().stroke(.white.opacity(0.26), lineWidth: 1))
+                }
+                .buttonStyle(.plain)
+                .padding(12)
+                .accessibilityLabel("以翻書模式看 \(mountain.name) 的照片")
+            }
 
             HStack(spacing: 8) {
                 ForEach(mountain.gallery.indices, id: \.self) { index in

@@ -47,6 +47,8 @@ Landing page：<https://wcrae122.github.io/IslandPeaks/>
 - **首頁編輯精選**：用 `ScrollView(.horizontal)` + `LazyHStack` + `.scrollTargetBehavior(.paging)`，卡片寬度由 `containerRelativeFrame` 決定，搭配 `.scrollTransition` 做進出場的縮放與透明度。
 - **行前三大功課**：再回到 `TabView` + `.page`，三張彩色卡片（入山申請、體能與撤退、無痕山林）可以左右滑，也可以點下面的圓點切換。
 
+如果這樣還不夠像書，詳細頁相簿左上角還有一顆「翻書模式」：點下去會用 `fullScreenCover` 進入全螢幕，整張山景滿版鋪滿畫面，左右滑動時由 `UIPageViewController` 的 `.pageCurl` 把整頁捲起來，像翻實體書一樣；下方圓點可以直接跳頁，山名、圖說、攝影者與頁碼都疊在照片上，原本選好的底片或霧林色調也會一起帶進去。
+
 翻頁只是開始，真正讓人想一直玩下去的是**收藏**。詳細頁有一顆「標記為完登」按鈕，按下去時 `MountainStore` 把山岳 ID 寫進 `UserDefaults`，按鈕變成金色，`SummitBurst` 以 16 顆金、橘、綠、白粒子從中心炸開，`symbolEffect(.bounce, value:)` 讓 seal 圖示彈一下，`.sensoryFeedback(.success, trigger:)` 再給一個細微的觸覺回饋。1.1 秒後粒子以 `withAnimation` 淡出。
 
 切到「完登」分頁，進度環用 `trim` 從 0 畫到目前進度，數字用 `.contentTransition(.numericText())` 滾動；等級從「見習山友」到「完登傳說」共五級。十座全部收藏時，會有一張從中央放大進場的成就橫幅（`.transition(.scale(scale: 0.86).combined(with: .opacity))`），徽章牆也會全部點亮。這些動畫不影響資料正確性——完登狀態、累積海拔、下一座推薦全部由同一個 `HikePlanner` 純函式計算，並有單元測試盯著。

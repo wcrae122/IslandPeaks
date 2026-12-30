@@ -90,9 +90,9 @@
           <div class="feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="3" y="5" width="12" height="14" rx="3"/><rect x="9" y="7" width="12" height="14" rx="3" opacity=".55"/></svg>
           </div>
-          <h3>水平翻頁</h3>
-          <p>相簿用 <code>TabView</code> 搭配 <code>.page</code>，首頁編輯精選用 <code>scrollTargetBehavior(.paging)</code>，左右一滑就是下一座山。</p>
-          <span class="feature-tag">TabView · ScrollView</span>
+          <h3>翻頁，也能像翻書</h3>
+          <p>相簿用 <code>TabView</code> 搭配 <code>.page</code>，首頁編輯精選用 <code>scrollTargetBehavior(.paging)</code>；點「翻書模式」再進入整頁滿版山景，用 <code>UIPageViewController</code> 的 <code>.pageCurl</code> 把書頁真的捲起來。</p>
+          <span class="feature-tag">TabView · .pageCurl</span>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">
@@ -182,7 +182,7 @@
       <div class="tech-grid">
         <article class="tech-card reveal"><span>01</span><h3>NavigationStack × NavigationLink</h3><p>五個 tab 各自擁有導覽堆疊；<code>NavigationLink(value:)</code> 把 <code>Mountain</code> 傳到下一頁，由 <code>navigationDestination(for:)</code> 開啟詳細頁。同一份 <code>TabView</code> 加上 <code>.sidebarAdaptable</code>，在 iPad 就變成上方 tab bar 與可展開的側邊欄。</p></article>
         <article class="tech-card reveal"><span>02</span><h3>Struct × Identifiable × Array</h3><p><code>Mountain</code>、<code>MountainPhoto</code>、<code>RouteStop</code>、<code>GuideTopic</code>、<code>PackingItem</code> 都是自訂 struct，放進 <code>MountainCatalog.all</code> 陣列。</p></article>
-        <article class="tech-card reveal"><span>03</span><h3>Paging 的兩種寫法</h3><p>詳細頁與行前功課用 <code>TabView</code> + <code>.tabViewStyle(.page)</code>；首頁編輯精選用 <code>ScrollView</code> + <code>.scrollTargetBehavior(.paging)</code>。</p></article>
+        <article class="tech-card reveal"><span>03</span><h3>Paging 的三種寫法</h3><p>詳細頁與行前功課用 <code>TabView</code> + <code>.tabViewStyle(.page)</code>；首頁編輯精選用 <code>ScrollView</code> + <code>.scrollTargetBehavior(.paging)</code>；全螢幕翻書模式用 <code>UIPageViewController</code> 的 <code>.pageCurl</code>，整頁山景像實體書一樣捲頁。</p></article>
         <article class="tech-card reveal"><span>04</span><h3>Animation × Transition</h3><p>Ken Burns 縮放、彈簧進場、<code>scrollTransition</code>、數字 <code>contentTransition(.numericText())</code>，加上 <code>SummitBurst</code> 粒子爆發與成就橫幅的 <code>transition</code>。</p></article>
         <article class="tech-card reveal"><span>05</span><h3>SymbolEffect × ViewModifier</h3><p><code>.symbolEffect(.pulse / .bounce)</code> 與 <code>.contentTransition(.symbolEffect(.replace))</code> 讓 SF Symbols 活起來；<code>CardBackground</code> 與 <code>PhotoLookModifier</code> 收斂重複的 modifier。</p></article>
         <article class="tech-card reveal"><span>06</span><h3>WebView × VideoPlayer × AsyncImage</h3><p>原生 <code>WebView</code>／<code>WKWebView</code> 顯示官方網站與維基百科；<code>VideoPlayer</code> 播 8.3 秒山岳影片；<code>AsyncImage</code> 從 GitHub Raw 載入山友照片。</p></article>

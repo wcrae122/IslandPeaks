@@ -109,6 +109,7 @@ shot "19-dark-detail.png" 2.2 -demoTab peaks -demoMountain xueshan
 shot "20-dark-film.png" 2.2 -demoTab basecamp -demoScroll film -demoPlayFilm
 shot "21-dark-journal.png" 2.2 -demoTab journal -demoSeedSummits yushan,xueshan,nanhu,beidawu
 xcrun simctl ui "$DEVICE" appearance light >/dev/null 2>&1 || true
+shot "22-book-reader.png" 3.0 -demoTab peaks -demoMountain yushan -demoPhoto 1 -demoLook film -demoBook
 
 rm -f "$PROBE"
 echo "done"

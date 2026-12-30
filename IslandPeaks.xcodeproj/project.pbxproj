@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0AA2C4015E66E3E0B0B3347A /* BookReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FBBBE8290E1D1B098E5B77D /* BookReaderView.swift */; };
 		0B5DA40730AB8741EAA37A98 /* GalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6380B3A108EE35D7763B2F4A /* GalleryView.swift */; };
 		19CBA8E87D60AE1B32208955 /* MountainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E94376112147EE9D1469CD07 /* MountainStore.swift */; };
 		2329CC2626E2C03F8A3C17BF /* HikePlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8F0EFE9B13DD38A088352CE /* HikePlannerTests.swift */; };
@@ -51,6 +52,7 @@
 		0CD0D07850739F85CF54D82E /* HikePlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HikePlanner.swift; sourceTree = "<group>"; };
 		11D07B3C55DE9183E3243326 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		19104F33DEE472AAEA1DF029 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		1FBBBE8290E1D1B098E5B77D /* BookReaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookReaderView.swift; sourceTree = "<group>"; };
 		239C3E1EA2E8C6E18BF26D22 /* MountainCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MountainCatalogTests.swift; sourceTree = "<group>"; };
 		33BF68D45EB2E3F63FDF981C /* Mountain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mountain.swift; sourceTree = "<group>"; };
 		3893805D86EECEF1A00C2C00 /* GuideContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideContent.swift; sourceTree = "<group>"; };
@@ -116,6 +118,7 @@
 			isa = PBXGroup;
 			children = (
 				82B808CA83CAAE6F782C5131 /* BasecampView.swift */,
+				1FBBBE8290E1D1B098E5B77D /* BookReaderView.swift */,
 				19104F33DEE472AAEA1DF029 /* Components.swift */,
 				D47B22F0797A1CA80F15FE9B /* ExploreView.swift */,
 				6380B3A108EE35D7763B2F4A /* GalleryView.swift */,
@@ -310,6 +313,7 @@
 				19CBA8E87D60AE1B32208955 /* MountainStore.swift in Sources */,
 				4A86536FEFD7C7AEC9B13970 /* SoundPlayer.swift in Sources */,
 				2C03B7AFB904A039D20C5016 /* BasecampView.swift in Sources */,
+				0AA2C4015E66E3E0B0B3347A /* BookReaderView.swift in Sources */,
 				87E63E6134B63578F943D478 /* Components.swift in Sources */,
 				EBF7A609F4F2EF49D232FCED /* ExploreView.swift in Sources */,
 				0B5DA40730AB8741EAA37A98 /* GalleryView.swift in Sources */,

@@ -15,7 +15,7 @@
 
 ## 畫面截圖
 
-以下皆為 **iPhone 18 Pro（iOS 27.3）** 模擬器的實際截圖，共 21 張，放在 `docs/screenshots/`。
+以下皆為 **iPhone 18 Pro（iOS 27.3）** 模擬器的實際截圖，共 22 張，放在 `docs/screenshots/`。
 
 ### iPhone（tab bar 在下方）
 
@@ -46,6 +46,10 @@
 | 深色模式：雪山主峰 | 深色模式：山岳影院 | 深色模式：完登手札 |
 |---|---|---|
 | <img src="docs/screenshots/19-dark-detail.png" width="230"> | <img src="docs/screenshots/20-dark-film.png" width="230"> | <img src="docs/screenshots/21-dark-journal.png" width="230"> |
+
+| 翻書模式：整頁滿版山景 | | |
+|---|---|---|
+| <img src="docs/screenshots/22-book-reader.png" width="230"> | | |
 
 > iPad 版同樣支援上方 tab bar 與側邊欄（`TabView` + `Tab` + `.tabViewStyle(.sidebarAdaptable)`）；依需求不附 iPad 截圖。
 
@@ -79,6 +83,7 @@
 | 加分項 | 實作 |
 |---|---|
 | 精美的 landing page | `landing/index.html` + `styles.css` + `script.js`：深色山岳風格的產品首頁，含 hero、特色卡、iPhone 截圖展示、技術清單、素材來源與滾動進場動畫；已部署在 <https://wcrae122.github.io/IslandPeaks/>。 |
+| 整頁式翻書模式（像翻書一樣的 page curl） | 詳細頁相簿左上角的「翻書模式」按鈕以 `fullScreenCover` 開啟 `BookReaderView`；`PageCurlReader` 包裝 `UIPageViewController(transitionStyle: .pageCurl)`，整頁滿版山景、左右滑動時書頁真的捲起來，下方圓點可跳頁，原色／底片／霧林色調會一起帶進全螢幕（截圖 22）。 |
 | 固定 section header（pinned header） | `PeaksView` 的 `List` Section header 在滑動時固定於列表頂端，讓 5 條山脈的分組標題一直可見；`LazyHStack` 用在首頁「編輯精選」的水平分頁。原本想用 `LazyVStack(pinnedViews:)` 包住 `LazyVGrid`，但實測在 iOS 27 會讓照片牆在捲動後空白，因此改用穩定的 `List` pinned header 呈現同樣效果。 |
 | 生動有趣的圖片效果 modifier | `PhotoLookModifier` 以 `saturation`、`contrast`、`brightness`、`colorMultiply`、`hueRotation`、`blur`、`blendMode` 做出「原色／底片／霧林」三種色調，在詳細頁相簿下方用 segmented `Picker` 即時切換（截圖 06）。 |
 | 簡化大量 modifier 的 `ViewModifier` | `CardBackground` 統一卡片圓角、背景、邊線與陰影，透過 `.cardStyle(...)` 使用；`PhotoLookModifier` 也是自訂 `ViewModifier`。 |
@@ -120,6 +125,7 @@
 - **水平分頁**：
   - 詳細頁相簿：`TabView(selection:)` + `.tabViewStyle(.page(indexDisplayMode: .never))` + `.tag(index)`，自訂圓點按鈕以 `withAnimation(.spring(...))` 切換。
   - 首頁編輯精選：`LazyHStack` 內每張卡用 `.containerRelativeFrame(.horizontal)` 佔滿一頁，`scrollTargetLayout()` 讓 `.scrollTargetBehavior(.paging)` 知道分頁邊界。
+- **翻書模式**：`MountainDetailView` 的相簿左上角有「翻書模式」按鈕，以 `.fullScreenCover` 呈現 `BookReaderView`。`PageCurlReader` 是 `UIViewControllerRepresentable`，裡面包的是 `UIPageViewController(transitionStyle: .pageCurl, navigationOrientation: .horizontal)`；每一頁是 `UIHostingController<BookPageView>`，照片以 `scaledToFill` 滿版鋪滿、上下加上漸層與文字，滑動時由 UIKit 負責真正的書頁捲曲，翻完一頁由 delegate 播放 `.pick` 音效。
 - **完登粒子**：`SummitBurst` 有 16 顆金色、橘色、綠色與白色粒子（sparkle／leaf／circle），由按鈕中心以 `cos`／`sin` 放射，每顆粒子有 0.012 秒遞增延遲；1.1 秒後以 `withAnimation` 淡出。
 - **SF Symbol**：`symbolEffect(.bounce, value:)` 用於完登、等級、打包打勾與徽章；`symbolEffect(.pulse, options: .repeating)` 用於首頁太陽、亮點圖示、空狀態、成就獎盃；`contentTransition(.symbolEffect(.replace))` 用於 seal／checkmark、circle／checkmark 與照片風格圖示。
 - **照片色調**：`PhotoLookModifier` 的 `.film` 用 `saturation(0.82)`、`contrast(1.14)`、`brightness(-0.02)`、`colorMultiply` 與 multiply overlay；`.mist` 用 `saturation(0.58)`、`contrast(0.9)`、`blur(radius: 1.4)`、`hueRotation(-10°)` 與 screen overlay。
@@ -193,9 +199,9 @@ IslandPeaks/
 │  ├─ gen_xcodeproj.py               產生 project.pbxproj / scheme / workspace
 │  ├─ prepare_assets.py              下載免費照片、合成圖示與影片、複製 CC0 音效
 │  ├─ photo_meta.json                31 張照片的作者、授權與原始網址
-│  └─ screenshots.sh                 建置 + 展示模式拍 21 張 iPhone 截圖
+│  └─ screenshots.sh                 建置 + 展示模式拍 22 張 iPhone 截圖
 ├─ docs/
-│  ├─ screenshots/                   21 張 iPhone 截圖
+│  ├─ screenshots/                   22 張 iPhone 截圖
 │  ├─ remote/                        AsyncImage 用的 3 張 GitHub Raw 圖片
 │  ├─ medium/                        Medium 草稿用的 6 張拼接圖
 │  └─ medium-draft.md                Medium 文章草稿（可直接貼上 Medium）
@@ -223,6 +229,7 @@ IslandPeaks/
 │  │  ├─ GalleryView.swift           LazyVGrid 照片牆、山脈篩選、scrollTransition
 │  │  ├─ BasecampView.swift          行前功課分頁、VideoPlayer、打包清單、延伸站點
 │  │  ├─ JournalView.swift           完登進度、等級、下一座推薦、徽章牆、成就動畫
+│  │  ├─ BookReaderView.swift        全螢幕翻書模式：UIPageViewController(.pageCurl) + 滿版照片頁
 │  │  ├─ WebGuideView.swift          iOS 26 WebView + iOS 18 WKWebView fallback
 │  │  └─ Components.swift            SectionHeader、RangeChipBar、MountainRow、StatTile、ProgressRing、PhotoTile、CommunityCard、SummitBurst
 │  └─ Resources/
@@ -248,6 +255,7 @@ IslandPeaks/
 | `-demoTopic 2` | 行前三大功課初始頁 |
 | `-demoPlayFilm` | 山岳影院進場後自動播放 |
 | `-demoWeb` | 直接以 App 內 WebView 開啟玉山維基百科頁 |
+| `-demoBook` | 在詳細頁直接以全螢幕翻書模式開啟目前照片（可搭配 `-demoPhoto`、`-demoLook`） |
 | `-demoSeedSummits yushan,xueshan,nanhu` 或 `all` | 以指定山岳預先填入完登手札（只在完登清單為空時生效，不會寫入永久資料） |
 
 ## 素材與授權
