@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>島峰誌 Island Peaks｜把台灣的山，收進口袋裡</title>
+  <meta name="description" content="島峰誌是一本用 SwiftUI 打造的台灣山岳電子書：10 座山岳、5 條山脈、30 張免費授權實景照片，以及可以翻頁、收藏、看影片與網頁的互動體驗。">
+  <meta name="theme-color" content="#07110e">
+  <meta property="og:title" content="島峰誌 Island Peaks">
+  <meta property="og:description" content="一本可以翻頁、可以收藏的台灣山岳電子書。">
+  <meta property="og:image" content="assets/hero.jpg">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <header class="site-nav" id="siteNav">
+    <a class="brand" href="#top" aria-label="島峰誌首頁">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img"><path d="M4 38 19 14l6 10 4-6 15 20Z" fill="currentColor"/><circle cx="36" cy="11" r="4.5" fill="#e4b44c"/></svg>
+      </span>
+      <span class="brand-text"><strong>島峰誌</strong><small>ISLAND PEAKS</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="開啟選單">
+      <span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="主要導覽">
+      <a href="#features">特色</a>
+      <a href="#showcase">畫面</a>
+      <a href="#ipad">iPad</a>
+      <a href="#tech">技術</a>
+      <a href="#credits">素材</a>
+      <a class="nav-cta" href="https://github.com/wcrae122/IslandPeaks" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot"></span> SWIFTUI · 電子書 · iOS 18+</p>
+          <h1 id="heroTitle">島峰誌<span>Island Peaks</span></h1>
+          <p class="hero-tagline">把台灣的山，收進口袋裡。</p>
+          <p class="hero-lead">十座山岳、五條山脈，一本可以翻頁、可以收藏的島嶼山岳誌。從玉山雲海出發，翻到行前基地，再把走過的山收進完登手札。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/wcrae122/IslandPeaks" target="_blank" rel="noopener">在 GitHub 觀看 <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="https://github.com/wcrae122/IslandPeaks/blob/main/docs/medium-draft.md" target="_blank" rel="noopener">閱讀 Medium 草稿</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>10</dt><dd>座山岳</dd></div>
+            <div><dt>5</dt><dd>條山脈</dd></div>
+            <div><dt>30</dt><dd>張免費照片</dd></div>
+            <div><dt>35</dt><dd>個單元測試</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-device" aria-label="島峰誌 iPhone 首頁截圖">
+          <div class="phone phone-hero">
+            <img src="assets/phone-explore.png" width="1206" height="2622" alt="島峰誌 iPhone 首頁：玉山雲海主視覺與完登進度">
+          </div>
+          <div class="floating-chip chip-a"><span>3,952 m</span><small>玉山主峰</small></div>
+          <div class="floating-chip chip-b"><span>30%</span><small>完登進度</small></div>
+        </div>
+      </div>
+
+      <div class="hero-scroll" aria-hidden="true"><span></span>往下探索</div>
+    </section>
+
+    <!-- TECH MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>NavigationStack</span><i>◆</i><span>List</span><i>◆</i><span>TabView + Tab</span><i>◆</i><span>sidebarAdaptable</span><i>◆</i><span>scrollTargetBehavior(.paging)</span><i>◆</i><span>symbolEffect</span><i>◆</i><span>transition</span><i>◆</i><span>WebView</span><i>◆</i><span>VideoPlayer</span><i>◆</i><span>LazyVGrid</span><i>◆</i><span>AsyncImage</span><i>◆</i><span>Dark Mode</span><i>◆</i>
+        <span>NavigationStack</span><i>◆</i><span>List</span><i>◆</i><span>TabView + Tab</span><i>◆</i><span>sidebarAdaptable</span><i>◆</i><span>scrollTargetBehavior(.paging)</span><i>◆</i><span>symbolEffect</span><i>◆</i><span>transition</span><i>◆</i><span>WebView</span><i>◆</i><span>VideoPlayer</span><i>◆</i><span>LazyVGrid</span><i>◆</i><span>AsyncImage</span><i>◆</i><span>Dark Mode</span><i>◆</i>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section class="section features" id="features">
+      <div class="section-head reveal">
+        <p class="kicker">FEATURES</p>
+        <h2>不只是一本書，<br>是一趟可以動手玩的台灣山林。</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="12" height="14" rx="3"/><rect x="9" y="7" width="12" height="14" rx="3" opacity=".55"/></svg>
+          </div>
+          <h3>水平翻頁</h3>
+          <p>相簿用 <code>TabView</code> 搭配 <code>.page</code>，首頁編輯精選用 <code>scrollTargetBehavior(.paging)</code>，左右一滑就是下一座山。</p>
+          <span class="feature-tag">TabView · ScrollView</span>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.8 14.6 8l5.7.8-4.1 4 1 5.7-5.2-2.7-5.2 2.7 1-5.7-4.1-4L9.4 8Z"/></svg>
+          </div>
+          <h3>完登動畫</h3>
+          <p>按下「標記為完登」，16 顆金色粒子從按鈕中心炸開，徽章、進度環與等級一起用彈簧動畫更新。</p>
+          <span class="feature-tag">transition · symbolEffect</span>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+          </div>
+          <h3>格子照片牆</h3>
+          <p>10 座山岳排成 <code>LazyVGrid</code> 照片牆，往下滑時山脈篩選列以 pinned header 固定在上方，隨時換一群山看。</p>
+          <span class="feature-tag">LazyVGrid · LazyVStack</span>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l5-2.8Z" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <h3>山岳影院</h3>
+          <p>用 <code>VideoPlayer</code> 播放 8.3 秒的《雲海之上》：五座山、緩慢推鏡、交叉淡化，無聲放映，靜靜看山。</p>
+          <span class="feature-tag">VideoPlayer · AVPlayerLooper</span>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 4.2 5.6 4.2 9S14.8 18.4 12 21c-2.8-2.6-4.2-5.6-4.2-9S9.2 5.6 12 3Z"/></svg>
+          </div>
+          <h3>App 內 WebView</h3>
+          <p>iOS 26 直接用 SwiftUI 原生 <code>WebView(url:)</code>，較舊系統退回 <code>WKWebView</code>。官方申請網站與維基百科都在 App 裡打開。</p>
+          <span class="feature-tag">WebKit · WebView</span>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+          </div>
+          <h3>深色模式</h3>
+          <p>從首頁、詳細頁到行前基地與完登手札，全部用動態顏色跟隨系統在淺色／深色之間切換，不強制外觀。</p>
+          <span class="feature-tag">Dark Mode · Light Mode</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- SHOWCASE -->
+    <section class="section showcase" id="showcase">
+      <div class="section-head reveal">
+        <p class="kicker">SHOWCASE</p>
+        <h2>五個 tab，<br>一條從好奇到完登的動線。</h2>
+        <p class="section-sub">點任何一張畫面，可以放大看得更清楚。</p>
+      </div>
+
+      <div class="shots" role="list">
+        <button class="shot-card reveal" type="button" role="listitem" data-full="assets/phone-explore.png" data-caption="探索｜玉山雲海主視覺、完登進度與編輯精選">
+          <span class="phone"><img src="assets/phone-explore.png" width="1206" height="2622" alt="島峰誌探索首頁" loading="lazy"></span>
+          <span class="shot-meta"><b>01</b><span><strong>探索</strong><small>主視覺・進度環・編輯精選</small></span></span>
+        </button>
+        <button class="shot-card reveal" type="button" role="listitem" data-full="assets/phone-peaks.png" data-caption="山岳｜List 圖鑑、山脈 pinned header 與搜尋">
+          <span class="phone"><img src="assets/phone-peaks.png" width="1206" height="2622" alt="島峰誌山岳圖鑑列表" loading="lazy"></span>
+          <span class="shot-meta"><b>02</b><span><strong>山岳</strong><small>List・Pinned Header・Searchable</small></span></span>
+        </button>
+        <button class="shot-card reveal" type="button" role="listitem" data-full="assets/phone-detail.png" data-caption="玉山主峰｜相簿分頁、原色／底片／霧林三種色調與完登按鈕">
+          <span class="phone"><img src="assets/phone-detail.png" width="1206" height="2622" alt="玉山主峰詳細頁" loading="lazy"></span>
+          <span class="shot-meta"><b>03</b><span><strong>詳細頁</strong><small>相簿分頁・色調・完登</small></span></span>
+        </button>
+        <button class="shot-card reveal" type="button" role="listitem" data-full="assets/phone-gallery.png" data-caption="寫真｜LazyVGrid 格子照片牆與山脈篩選">
+          <span class="phone"><img src="assets/phone-gallery.png" width="1206" height="2622" alt="島峰誌山岳寫真照片牆" loading="lazy"></span>
+          <span class="shot-meta"><b>04</b><span><strong>寫真</strong><small>LazyVGrid・格子照片牆</small></span></span>
+        </button>
+        <button class="shot-card reveal" type="button" role="listitem" data-full="assets/phone-film.png" data-caption="行前基地｜山岳影院 VideoPlayer 與打包清單">
+          <span class="phone"><img src="assets/phone-film.png" width="1206" height="2622" alt="島峰誌行前基地與山岳影院" loading="lazy"></span>
+          <span class="shot-meta"><b>05</b><span><strong>行前</strong><small>VideoPlayer・打包清單</small></span></span>
+        </button>
+        <button class="shot-card reveal" type="button" role="listitem" data-full="assets/phone-journal.png" data-caption="完登手札｜10 座全數完登的成就動畫與徽章牆">
+          <span class="phone"><img src="assets/phone-journal.png" width="1206" height="2622" alt="島峰誌完登手札十座完登畫面" loading="lazy"></span>
+          <span class="shot-meta"><b>06</b><span><strong>完登</strong><small>進度環・徽章牆・成就</small></span></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- IPAD -->
+    <section class="section ipad" id="ipad">
+      <div class="ipad-copy reveal">
+        <p class="kicker">iPadOS 18</p>
+        <h2>tab bar 搬到上方，<br>側邊欄留給更多可能。</h2>
+        <p>同一份 <code>TabView</code> + <code>Tab</code> 程式碼，在 iPhone 是下方分頁，在 iPad 自動變成上方細長的 tab bar，左上角再給你一顆側邊欄按鈕。</p>
+        <ul class="check-list">
+          <li><span aria-hidden="true">✓</span>五個分頁：探索、山岳、寫真、行前、完登</li>
+          <li><span aria-hidden="true">✓</span>用 <code>.tabViewStyle(.sidebarAdaptable)</code> 一行切換</li>
+          <li><span aria-hidden="true">✓</span>照片牆在 iPad 自動長成多欄雜誌感</li>
+          <li><span aria-hidden="true">✓</span>詳細頁與行前基地置中排版，不會被拉得太寬</li>
+        </ul>
+      </div>
+      <div class="ipad-devices reveal">
+        <div class="tablet tablet-back">
+          <img src="assets/ipad-gallery.png" width="2064" height="2752" alt="iPad 版山岳寫真照片牆" loading="lazy">
+        </div>
+        <div class="tablet tablet-front">
+          <img src="assets/ipad-explore.png" width="2064" height="2752" alt="iPad 版探索首頁與上方 tab bar" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH -->
+    <section class="section tech" id="tech">
+      <div class="section-head reveal">
+        <p class="kicker">UNDER THE HOOD</p>
+        <h2>把課堂的每個語法，<br>放在非它不可的位置。</h2>
+      </div>
+      <div class="tech-grid">
+        <article class="tech-card reveal"><span>01</span><h3>NavigationStack × NavigationLink</h3><p>五個 tab 各自擁有導覽堆疊；<code>NavigationLink(value:)</code> 把 <code>Mountain</code> 傳到下一頁，由 <code>navigationDestination(for:)</code> 開啟詳細頁。</p></article>
+        <article class="tech-card reveal"><span>02</span><h3>Struct × Identifiable × Array</h3><p><code>Mountain</code>、<code>MountainPhoto</code>、<code>RouteStop</code>、<code>GuideTopic</code>、<code>PackingItem</code> 都是自訂 struct，放進 <code>MountainCatalog.all</code> 陣列。</p></article>
+        <article class="tech-card reveal"><span>03</span><h3>Paging 的兩種寫法</h3><p>詳細頁與行前功課用 <code>TabView</code> + <code>.tabViewStyle(.page)</code>；首頁編輯精選用 <code>ScrollView</code> + <code>.scrollTargetBehavior(.paging)</code>。</p></article>
+        <article class="tech-card reveal"><span>04</span><h3>Animation × Transition</h3><p>Ken Burns 縮放、彈簧進場、<code>scrollTransition</code>、數字 <code>contentTransition(.numericText())</code>，加上 <code>SummitBurst</code> 粒子爆發與成就橫幅的 <code>transition</code>。</p></article>
+        <article class="tech-card reveal"><span>05</span><h3>SymbolEffect × ViewModifier</h3><p><code>.symbolEffect(.pulse / .bounce)</code> 與 <code>.contentTransition(.symbolEffect(.replace))</code> 讓 SF Symbols 活起來；<code>CardBackground</code> 與 <code>PhotoLookModifier</code> 收斂重複的 modifier。</p></article>
+        <article class="tech-card reveal"><span>06</span><h3>WebView × VideoPlayer × AsyncImage</h3><p>原生 <code>WebView</code>／<code>WKWebView</code> 顯示官方網站與維基百科；<code>VideoPlayer</code> 播 8.3 秒山岳影片；<code>AsyncImage</code> 從 GitHub Raw 載入山友照片。</p></article>
+        <article class="tech-card reveal"><span>07</span><h3>免費素材，完整標註</h3><p>31 張 Wikimedia Commons 照片（CC BY／CC BY-SA／CC0）、Kenney CC0 音效、Material Design Icons，以及用免費照片剪出的影片。每一張都在 <code>CREDITS.md</code> 留下作者與授權。</p></article>
+        <article class="tech-card reveal"><span>08</span><h3>35 個單元測試</h3><p><code>MountainCatalogTests</code>、<code>HikePlannerTests</code>、<code>MountainStoreTests</code>、<code>GuideContentTests</code> 驗證資料、完登邏輯、搜尋、持久化與素材設定。</p></article>
+      </div>
+    </section>
+
+    <!-- CREDITS -->
+    <section class="section credits" id="credits">
+      <div class="credits-card reveal">
+        <div>
+          <p class="kicker">CREDITS</p>
+          <h2>免費素材，<br>是這本書的骨與肉。</h2>
+          <p>照片來自 Wikimedia Commons 上授權明確的實景作品；音效來自 Kenney Interface Sounds；圖示來自 Material Design Icons。沒有付費圖庫、沒有來源不明的圖片，每一張都在 App 與 GitHub 上標註作者。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/wcrae122/IslandPeaks/blob/main/CREDITS.md" target="_blank" rel="noopener">完整授權清單 <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="https://github.com/wcrae122/IslandPeaks" target="_blank" rel="noopener">查看原始碼</a>
+          </div>
+        </div>
+        <ul class="credit-list">
+          <li><b>照片</b><span>Wikimedia Commons · 31 張</span><em>CC BY 3.0／CC BY-SA 3.0／CC BY-SA 4.0／CC0</em></li>
+          <li><b>音效</b><span>Kenney Interface Sounds · 4 個 WAV</span><em>CC0 1.0</em></li>
+          <li><b>影片</b><span>5 張免費照片剪輯 · 8.3 秒</span><em>CC BY-SA 4.0 衍生作品</em></li>
+          <li><b>圖示</b><span>SF Symbols · Material Design Icons</span><em>Apple 系統內建／Apache 2.0</em></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M4 38 19 14l6 10 4-6 15 20Z" fill="currentColor"/><circle cx="36" cy="11" r="4.5" fill="#e4b44c"/></svg>
+      </span>
+      <div><strong>島峰誌 Island Peaks</strong><p>把台灣的山，收進口袋裡。</p></div>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/wcrae122/IslandPeaks" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/wcrae122/IslandPeaks/blob/main/README.md" target="_blank" rel="noopener">README</a>
+      <a href="https://github.com/wcrae122/IslandPeaks/blob/main/docs/medium-draft.md" target="_blank" rel="noopener">Medium 草稿</a>
+      <a href="https://github.com/wcrae122/IslandPeaks/blob/main/CREDITS.md" target="_blank" rel="noopener">CREDITS</a>
+    </div>
+    <p class="footer-note">SwiftUI 電子書專案 · 2026 · 照片版權屬各攝影者所有，依原授權使用。</p>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+    <button class="lightbox-close" id="lightboxClose" aria-label="關閉放大檢視">✕</button>
+    <figure>
+      <img id="lightboxImage" src="" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

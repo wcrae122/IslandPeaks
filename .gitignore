@@ -1,0 +1,17 @@
+# Xcode / build
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcresult
+.swiftpm/
+
+# macOS
+.DS_Store
+
+# Screenshot helper
+docs/screenshots/.probe.png
+
+# Python
+__pycache__/
+*.pyc

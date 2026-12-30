@@ -1,0 +1,56 @@
+name: IslandPeaks
+
+# 這份 project.yml 是給 XcodeGen 用的專案規格。
+# 若機器上沒有安裝 XcodeGen，也可以直接執行 `python3 Tools/gen_xcodeproj.py`
+# 重新產生 IslandPeaks.xcodeproj（兩者產生的 target / build settings 相同）。
+
+options:
+  bundleIdPrefix: com.wcrae
+  deploymentTarget:
+    iOS: "18.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+  developmentLanguage: zh-Hant
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    SWIFT_STRICT_CONCURRENCY: minimal
+
+targets:
+  IslandPeaks:
+    type: application
+    platform: iOS
+    sources:
+      - path: IslandPeaks
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wcrae.IslandPeaks
+        PRODUCT_NAME: IslandPeaks
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: IslandPeaks/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    scheme:
+      testTargets:
+        - IslandPeaksTests
+      gatherCoverageData: true
+
+  IslandPeaksTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: IslandPeaksTests
+    dependencies:
+      - target: IslandPeaks
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wcrae.IslandPeaksTests
+        GENERATE_INFOPLIST_FILE: YES
