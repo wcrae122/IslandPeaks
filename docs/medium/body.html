@@ -1,0 +1,56 @@
+<blockquote>十座山岳、五條山脈、三十張免費授權照片。從玉山雲海出發，翻到行前基地，再把走過的山收進完登手札。</blockquote>
+<p>專案：<a href="https://github.com/wcrae122/IslandPeaks">https://github.com/wcrae122/IslandPeaks</a></p>
+<p>Landing page：<a href="https://wcrae122.github.io/IslandPeaks/">https://wcrae122.github.io/IslandPeaks/</a></p>
+<p>每次看到「電子書 App」的作業，第一個問題通常不是怎麼寫，而是<strong>要做什麼主題</strong>。唐詩、電影、美食、寵物……可以選的很多，但我最後選了一個自己真的會想一直打開的主題：<strong>台灣的山</strong>。</p>
+<p>這就是 <strong>島峰誌 Island Peaks</strong>：一本收錄 10 座山岳、5 條山脈的互動電子書。它用 SwiftUI 寫成，從 <code>NavigationStack</code>、<code>List</code>、<code>TabView</code> 到 <code>symbolEffect</code>、<code>WebView</code>、<code>VideoPlayer</code> 與 <code>LazyVGrid</code> 都在同一個故事裡；沒有第三方套件，也沒有付費圖庫，所有照片都來自 Wikimedia Commons 的免費授權，音效是 Kenney 的 CC0 素材。</p>
+<figure><img src="https://raw.githubusercontent.com/wcrae122/IslandPeaks/main/docs/medium/fig1.jpg" alt="島峰誌的三個核心畫面：探索首頁、山岳圖鑑、玉山主峰詳細頁。"></figure>
+<p><em>左起：探索首頁、山岳圖鑑、玉山主峰詳細頁。</em></p>
+<h2>從一張玉山雲海開始</h2>
+<p>首頁不打算做成傳統的目錄頁。整本書從一座山開始：玉山國家公園的雲海與日出，照片以 9 秒的 <code>repeatForever</code> 緩慢推近（Ken Burns 效果），下面才是「島峰誌」、標語與兩顆按鈕。</p>
+<p>往下滑，第一眼看到的是自己的<strong>完登手札</strong>：一個進度環、目前等級，以及「已完登 3 / 10 座」。接著是<strong>編輯精選</strong>，四張山岳卡排成水平分頁；每一張卡用 <code>.containerRelativeFrame(.horizontal)</code> 佔滿一頁，<code>.scrollTargetLayout()</code> 告訴 <code>scrollTargetBehavior(.paging)</code> 分頁邊界在哪裡，滑到下一張時 <code>.scrollTransition</code> 讓卡片縮放、淡出再進來。</p>
+<p>再往下是「山友鏡頭」：三張以 <code>AsyncImage</code> 從 GitHub Raw 載入的照片，成功、載入中、失敗三種 phase 都各自處理，網路失敗時退回 App 內建的同一張照片。整個首頁是一個垂直 <code>ScrollView</code>，裡面放了兩個水平滑動區塊，這也是我認為最像「可以翻的書」的地方。</p>
+<figure><img src="https://raw.githubusercontent.com/wcrae122/IslandPeaks/main/docs/medium/fig2.jpg" alt="首頁的編輯精選、山友鏡頭與照片牆。"></figure>
+<p><em>首頁編輯精選以 <code>ScrollView</code> + <code>.scrollTargetBehavior(.paging)</code> 分頁；山友鏡頭用 <code>AsyncImage</code>；照片牆用 <code>LazyVGrid</code>。</em></p>
+<h2>五個 tab，與 iPad 上搬家到頂端的 tab bar</h2>
+<p>島峰誌分成五個分頁：<strong>探索、山岳、寫真、行前、完登</strong>。在 iPhone 上，它們是下方一排熟悉的 tab bar；到了 iPad，<code>TabView</code> 加上 iOS 18 的 <code>Tab</code> API 與 <code>.tabViewStyle(.sidebarAdaptable)</code> 之後，tab bar 自動搬到上方，變成細細的一條，左上角還多了一顆側邊欄按鈕。同一份程式碼，不必為 iPad 再寫一個版本。</p>
+<p>「山岳」分頁用 <code>List</code> 呈現 10 座山，依 5 條山脈分成 Section：中央山脈、雪山山脈、玉山山脈、阿里山山脈、海岸山脈。Section header 會固定在列表頂端，往下滑時仍看得見目前所在的山脈；<code>.searchable</code> 搜尋同時比對山名、英文名、山脈、地點、稱號與標語。每一列用 <code>NavigationLink(value: mountain)</code> 把 <code>Mountain</code> 傳到下一頁，由 <code>.navigationDestination(for: Mountain.self)</code> 開啟詳細頁。</p>
+<figure><img src="https://raw.githubusercontent.com/wcrae122/IslandPeaks/main/docs/medium/fig3.jpg" alt="山岳圖鑑的 List、雪山搜尋結果與完登手札。"></figure>
+<p><em>左：以 <code>List</code> 與山脈 Section 呈現的 10 座山；中：<code>.searchable</code> 搜尋「雪山」；右：完登手札。</em></p>
+<h2>把「翻頁」做成真的可以翻</h2>
+<p>很多人以為 SwiftUI 的分頁只有 <code>TabView</code> + <code>.tabViewStyle(.page)</code> 一種寫法，其實 <code>ScrollView</code> + <code>.scrollTargetBehavior(.paging)</code> 也能做到，而且兩者在島峰誌裡各司其職：</p>
+<ul><li><strong>詳細頁相簿</strong>：用 <code>TabView(selection:)</code> + <code>.page(indexDisplayMode: .never)</code>，三張照片用 <code>.tag(index)</code> 對應頁碼，下面再放自訂的膠囊圓點。點圓點時用 <code>withAnimation(.spring(...))</code> 切換，滑動時則有系統原生的分頁慣性。</li><li><strong>首頁編輯精選</strong>：用 <code>ScrollView(.horizontal)</code> + <code>LazyHStack</code> + <code>.scrollTargetBehavior(.paging)</code>，卡片寬度由 <code>containerRelativeFrame</code> 決定，搭配 <code>.scrollTransition</code> 做進出場的縮放與透明度。</li><li><strong>行前三大功課</strong>：再回到 <code>TabView</code> + <code>.page</code>，三張彩色卡片（入山申請、體能與撤退、無痕山林）可以左右滑，也可以點下面的圓點切換。</li></ul>
+<p>翻頁只是開始，真正讓人想一直玩下去的是<strong>收藏</strong>。詳細頁有一顆「標記為完登」按鈕，按下去時 <code>MountainStore</code> 把山岳 ID 寫進 <code>UserDefaults</code>，按鈕變成金色，<code>SummitBurst</code> 以 16 顆金、橘、綠、白粒子從中心炸開，<code>symbolEffect(.bounce, value:)</code> 讓 seal 圖示彈一下，<code>.sensoryFeedback(.success, trigger:)</code> 再給一個細微的觸覺回饋。1.1 秒後粒子以 <code>withAnimation</code> 淡出。</p>
+<p>切到「完登」分頁，進度環用 <code>trim</code> 從 0 畫到目前進度，數字用 <code>.contentTransition(.numericText())</code> 滾動；等級從「見習山友」到「完登傳說」共五級。十座全部收藏時，會有一張從中央放大進場的成就橫幅（<code>.transition(.scale(scale: 0.86).combined(with: .opacity))</code>），徽章牆也會全部點亮。這些動畫不影響資料正確性——完登狀態、累積海拔、下一座推薦全部由同一個 <code>HikePlanner</code> 純函式計算，並有單元測試盯著。</p>
+<figure><img src="https://raw.githubusercontent.com/wcrae122/IslandPeaks/main/docs/medium/fig4.jpg" alt="詳細頁的三種照片色調、路線節點，以及十座完登的成就畫面。"></figure>
+<p><em>左：底片色調；中：路線節點時間軸；右：十座完登的成就動畫。</em></p>
+<h2>照片不只看，還可以「調色」</h2>
+<p>詳細頁的相簿下方有一個 segmented <code>Picker</code>：<strong>原色、底片、霧林</strong>。它不是裝飾，而是真的用 SwiftUI 的圖片 modifier 做出來的：</p>
+<ul><li><code>底片</code>：<code>saturation(0.82)</code>、<code>contrast(1.14)</code>、<code>brightness(-0.02)</code>、<code>colorMultiply</code>，再疊一層 multiply 的暖色。</li><li><code>霧林</code>：<code>saturation(0.58)</code>、<code>contrast(0.9)</code>、<code>blur(radius: 1.4)</code>、<code>hueRotation(-10°)</code>，再疊一層 screen 的冷霧色。</li></ul>
+<p>這些效果被封裝在 <code>PhotoLookModifier</code>（一個自訂 <code>ViewModifier</code>）裡；卡片共用的圓角、背景、邊線與陰影則收在 <code>CardBackground</code>，用 <code>.cardStyle(...)</code> 一行套用。這兩個 modifier 讓 View 程式碼乾淨很多，也讓「原色／底片／霧林」的切換有 <code>.easeInOut</code> 動畫。</p>
+<p>「寫真」分頁則是純粹的照片牆：<code>LazyVGrid</code> 的 <code>GridItem(.adaptive(minimum: 150))</code> 讓 iPhone 自動排成兩欄、iPad 排成多欄；上方一排山脈篩選 chip，點「中央山脈」就只剩五座中央山脈的山，搭配 <code>scrollTransition</code> 讓照片進出畫面時縮放、淡出。山岳圖鑑的 <code>List</code> Section header 則會在滑動時固定在頂端，提醒你現在看到哪一條山脈。</p>
+<h2>行前基地：把「看書」變成「做功課」</h2>
+<p>山岳電子書如果只有照片和故事，好像少了一點什麼。於是第四個分頁做成<strong>行前基地</strong>：三張可翻頁的行前功課、一段 <code>VideoPlayer</code> 影片、一份可以打勾的打包清單，以及三個用 App 內建 WebView 打開的官方網站。</p>
+<p>山岳影院播放的 <code>mountain_film.mp4</code> 是一段 8.3 秒、720p、無聲的短片：五座山（玉山、雪山、南湖、大霸、北大武）以緩慢推鏡與交叉淡化串起來，開頭是「島峰誌」，每一段換場時在左下角標出山名與海拔。播放器用 <code>AVQueuePlayer</code> + <code>AVPlayerLooper</code> 自動循環，<code>VideoPlayer(player:)</code> 本身提供播放控制；平時停在第一幀，按下播放才開始。</p>
+<p>打包清單有 8 個項目，7 個標成「必備」：背包、飲水、行動糧、保暖中層與風雨衣、頭燈、離線地圖、急救包，以及選配的登山杖。點項目可以打勾，<code>circle</code> 與 <code>checkmark.circle.fill</code> 之間用 <code>.contentTransition(.symbolEffect(.replace))</code> 切換，還有一個「一鍵打包」會把全部項目一次勾滿；狀態同樣存在 <code>UserDefaults</code>，下次打開還在。</p>
+<p>WebView 則是一個有趣的相容性練習。從 iOS 26 開始，SwiftUI 可以直接寫 <code>WebView(url: url)</code>；但專案的部署目標是 iOS 18，所以我用 <code>if #available(iOS 26.0, *)</code> 走原生 <code>WebView</code>，其他版本退回 <code>WKWebView</code> 的 <code>UIViewRepresentable</code> 包裝。詳細頁的「在 App 內開啟維基百科」與行前基地的三個官方站點都共用同一個 <code>WebGuideView</code>，右上角再放一顆 Safari 按鈕，想跳出 App 看也可以。</p>
+<figure><img src="https://raw.githubusercontent.com/wcrae122/IslandPeaks/main/docs/medium/fig5.jpg" alt="行前基地：山岳影院、打包清單與 App 內 WebView。"></figure>
+<p><em>左：山岳影院；中：打包清單；右：以 App 內 WebView 開啟維基百科。</em></p>
+<h2>免費素材，也可以做得很有質感</h2>
+<p>這次最大的體會是：<strong>素材來源選得好，App 的完成度就先贏一半</strong>。</p>
+<ul><li><strong>照片</strong>：31 張全部來自 Wikimedia Commons，授權是 CC BY 3.0、CC BY-SA 3.0、CC BY-SA 4.0 或 CC0。每一張都在 App 內標註攝影者與授權，GitHub 的 <code>CREDITS.md</code> 有原始檔連結、作者與授權網址。為了版面一致，全部以 3:2 置中裁切，但原始比例都保留在 Wikimedia Commons。</li><li><strong>音效</strong>：Kenney Interface Sounds（CC0 1.0），選了四個：選取、切換、完成、成功。<code>SoundPlayer</code> 用 <code>.ambient</code> 類別，所以會尊重裝置靜音鍵。</li><li><strong>App 圖示</strong>：把 <code>yushan-1</code> 的照片裁成方形、壓上深綠色遮色片，再疊上 Material Design Icons 的山岳圖形（Apache 2.0）；啟動畫面的山岳 mark 也是同一個圖示。App 圖示屬於那張 CC BY-SA 照片的衍生作品，這點也寫在 <code>CREDITS.md</code>。</li><li><strong>影片</strong>：沒有另外下載影片檔，而是用 <code>Tools/prepare_assets.py</code> 把五張免費照片以 Pillow 與 imageio-ffmpeg 加上推鏡、淡化與字卡，剪成 8.3 秒的無聲影片。</li></ul>
+<p>App 的圖片全部放在 Asset Catalog，所以沒有網路也能看到所有山岳照片；只有首頁「山友鏡頭」的 <code>AsyncImage</code> 會嘗試從 GitHub Raw 載入，失敗時自動退回 App 內的照片。</p>
+<figure><img src="https://raw.githubusercontent.com/wcrae122/IslandPeaks/main/docs/medium/fig6.jpg" alt="深色模式：首頁、雪山主峰、山岳影院與完登手札。"></figure>
+<p><em>深色模式不是另外做一份，而是同一套 <code>Palette</code> 動態顏色跟著系統切換。</em></p>
+<h2>介面只留下標題、資料與狀態</h2>
+<p>做這種作業型 App，很容易不小心把畫面變成「功能說明書」：每個標題下面再補一行灰色小字，告訴使用者這裡可以滑、那裡可以點。這次我刻意把那些補充敘述全部拿掉——<strong>標題就是標題，資料就是資料，狀態就是狀態</strong>。</p>
+<p>相簿下面的圓點與「1 / 3」告訴你可以滑；進度環與「3 / 10 座」告訴你還差幾座；「還差 4 項」與勾勾告訴你背包收好了沒；完登按鈕按下去變成金色，粒子炸開，就這樣。使用者不需要被解釋「這裡在幹嘛」，他們從畫面的回饋就會知道。</p>
+<h2>把作業變成作品：35 個測試與可重現的素材腳本</h2>
+<p>島峰誌的邏輯全部抽在 <code>Logic/</code> 與 <code>State/</code>，不 import SwiftUI：</p>
+<ul><li><code>MountainCatalog</code>：10 座山、5 條山脈、30 張相簿照片，每座山都有故事、4 個亮點、路線節點、行前資訊與維基連結。</li><li><code>HikePlanner</code>：完登進度、累積海拔（十座合計 32,723 m）、五級等級、下一座推薦的排序（難度 → 里程 → 海拔）、關鍵字與山脈篩選。</li><li><code>MountainStore</code>：<code>@Observable</code> 的完登與打包清單，寫入 <code>UserDefaults</code>，載入時過濾不存在的 ID，壞資料回退成空清單。</li></ul>
+<p>四個測試檔、35 個測試，在 iPhone 18 Pro 模擬器（iOS 27.3）全部通過：</p>
+<ul><li><code>MountainCatalogTests</code>（11）</li><li><code>HikePlannerTests</code>（9）</li><li><code>MountainStoreTests</code>（9）</li><li><code>GuideContentTests</code>（6）</li></ul>
+<p>素材也做成可重現的：<code>Tools/prepare_assets.py</code> 會抓 Wikimedia Commons 的中繼資料、下載照片、裁切、寫入 Asset Catalog、合成圖示與影片；<code>Tools/screenshots.sh</code> 會建置、安裝、用展示模式參數啟動 App，拍下 21 張 iPhone 截圖；腳本甚至會用像素判斷啟動畫面是否已經消失，避免拍到那張深綠色的 launch screen。</p>
+<h2>小結</h2>
+<p>島峰誌最後有 5 個分頁、10 座山岳、31 張免費授權照片、1 段影片、4 個音效、3 個官方網站連結，以及 35 個測試。但對我來說，最大的收穫是找到一個<strong>會讓自己想把它做得更好</strong>的主題：當你真心在意玉山的那張雲海、在意石門山是不是被排在「下一座推薦」的第一位，那些原本只是作業要求的 <code>NavigationStack</code>、<code>List</code>、<code>TabView</code>、<code>symbolEffect</code>，就突然都變成理所當然的選擇。</p>
+<p>專案放在 <a href="https://github.com/wcrae122/IslandPeaks">github.com/wcrae122/IslandPeaks</a>：Xcode 16+、iOS 18+、沒有任何第三方套件。Landing page 在 <a href="https://wcrae122.github.io/IslandPeaks/">wcrae122.github.io/IslandPeaks</a>，素材授權在 <a href="https://github.com/wcrae122/IslandPeaks/blob/main/CREDITS.md">CREDITS.md</a>。</p>
+<p>如果你也正在做自己的第一本 SwiftUI 電子書，希望這篇文章能給你一點靈感：先找到一座你真的想介紹的山，其餘的，就從首頁那張照片開始吧。</p>
