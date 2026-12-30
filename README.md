@@ -7,7 +7,8 @@
 
 - GitHub：<https://github.com/wcrae122/IslandPeaks>
 - Medium 草稿：`docs/medium-draft.md`（含 `docs/medium/` 的 6 張示意圖）
-- Landing page：`landing/index.html`（可部署到 GitHub Pages）
+- 線上 Landing page：<https://wcrae122.github.io/IslandPeaks/>（原始碼在 `landing/`；根目錄 `index.html` 會自動導向）
+- 下載專案：<https://github.com/wcrae122/IslandPeaks/archive/refs/heads/main.zip>
 - 素材授權：`CREDITS.md`
 
 ![島峰誌首頁](docs/screenshots/01-explore.png)
@@ -77,7 +78,7 @@
 
 | 加分項 | 實作 |
 |---|---|
-| 精美的 landing page | `landing/index.html` + `styles.css` + `script.js`：深色山岳風格的產品首頁，含 hero、特色卡、iPhone 截圖展示、技術清單、素材來源與滾動進場動畫。 |
+| 精美的 landing page | `landing/index.html` + `styles.css` + `script.js`：深色山岳風格的產品首頁，含 hero、特色卡、iPhone 截圖展示、技術清單、素材來源與滾動進場動畫；已部署在 <https://wcrae122.github.io/IslandPeaks/>。 |
 | 固定 section header（pinned header） | `PeaksView` 的 `List` Section header 在滑動時固定於列表頂端，讓 5 條山脈的分組標題一直可見；`LazyHStack` 用在首頁「編輯精選」的水平分頁。原本想用 `LazyVStack(pinnedViews:)` 包住 `LazyVGrid`，但實測在 iOS 27 會讓照片牆在捲動後空白，因此改用穩定的 `List` pinned header 呈現同樣效果。 |
 | 生動有趣的圖片效果 modifier | `PhotoLookModifier` 以 `saturation`、`contrast`、`brightness`、`colorMultiply`、`hueRotation`、`blur`、`blendMode` 做出「原色／底片／霧林」三種色調，在詳細頁相簿下方用 segmented `Picker` 即時切換（截圖 06）。 |
 | 簡化大量 modifier 的 `ViewModifier` | `CardBackground` 統一卡片圓角、背景、邊線與陰影，透過 `.cardStyle(...)` 使用；`PhotoLookModifier` 也是自訂 `ViewModifier`。 |
